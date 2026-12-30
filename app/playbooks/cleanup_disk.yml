@@ -1,0 +1,13 @@
+id: cleanup_disk
+title: Limpeza de disco
+description: Remove arquivos temporários do cache gerenciado pelo OpsPilot e mede o espaço livre.
+risk: Baixo
+automatic: true
+estimated_minutes: 8
+steps:
+  - name: Espaço antes da limpeza
+    command: "df -h /"
+  - name: Remover cache temporário do OpsPilot
+    command: "before=$(df -B1 --output=avail / | tail -n 1); find /tmp/opspilot-cache -type f -delete 2>/dev/null; after=$(df -B1 --output=avail / | tail -n 1); printf 'Espaço liberado: %s bytes\\n' \"$((after-before))\""
+  - name: Espaço após a limpeza
+    command: "df -h /"

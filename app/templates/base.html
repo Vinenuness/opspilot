@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ app_name }} · Operações</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body class="min-h-screen bg-slate-950 text-slate-100">
+  <div class="flex min-h-screen">
+    <aside class="hidden w-64 shrink-0 border-r border-slate-800 bg-slate-900/70 p-6 md:block">
+      <a href="/" class="flex items-center gap-3 text-xl font-bold tracking-tight"><span class="brand-mark">O</span> OpsPilot</a>
+      <p class="mb-9 mt-2 text-xs uppercase tracking-[.18em] text-slate-500">Infrastructure operations</p>
+      <nav class="space-y-2 text-sm">
+        <a class="nav-link" href="/">▦ <span>Visão geral</span></a>
+        <a class="nav-link" href="/playbooks">⌘ <span>Playbooks</span></a>
+        <a class="nav-link" href="/audit">◷ <span>Trilha de auditoria</span></a>
+      </nav>
+      <div class="mt-12 rounded-xl border border-emerald-900/70 bg-emerald-950/30 p-4">
+        <div class="flex items-center gap-2 text-xs font-semibold text-emerald-300"><span class="status-dot"></span> LAB CONECTADO</div>
+        <p class="mt-2 text-xs text-slate-400">target-server-01 · SSH</p>
+      </div>
+      <p class="absolute bottom-6 text-xs text-slate-600">OpsPilot v1.0 · Ambiente de laboratório</p>
+    </aside>
+    <main class="min-w-0 flex-1 px-4 py-6 sm:px-7 lg:px-10">
+      <div class="mb-6 flex items-center justify-between md:hidden">
+        <a href="/" class="flex items-center gap-2 text-lg font-bold"><span class="brand-mark">O</span> OpsPilot</a>
+        <nav class="flex gap-4 text-xs text-slate-400"><a href="/playbooks">Playbooks</a><a href="/audit">Auditoria</a></nav>
+      </div>
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+  <div id="toast" class="toast hidden" role="status"></div>
+  <script src="/static/js/app.js"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

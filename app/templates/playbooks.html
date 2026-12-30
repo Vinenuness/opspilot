@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<header class="mb-8"><p class="eyebrow">CATÁLOGO DE AUTOMAÇÃO</p><h1 class="page-title">Playbooks</h1><p class="mt-1 text-sm text-slate-400">Ações versionadas em YAML, com políticas de risco explícitas.</p></header>
+<section class="grid gap-4 lg:grid-cols-2">
+{% for item in playbooks %}
+<article class="panel-card"><div class="flex items-start justify-between gap-4"><div><span class="eyebrow">{{ item.name }}</span><h2 class="mt-2 text-lg font-semibold">{{ item.title }}</h2></div><span class="pill {% if item.risk == 'Médio' %}pill-amber{% else %}pill-green{% endif %}">Risco {{ item.risk }}</span></div><p class="mt-3 text-sm leading-6 text-slate-400">{{ item.description }}</p><div class="mt-5 flex items-center justify-between border-t border-slate-800 pt-4 text-xs text-slate-400"><span>{{ item.estimated_minutes }} min estimados</span><span>{% if item.automatic %}Execução automática{% else %}Aprovação manual obrigatória{% endif %}</span></div></article>
+{% endfor %}
+</section>
+{% endblock %}

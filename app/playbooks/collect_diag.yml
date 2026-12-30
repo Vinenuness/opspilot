@@ -1,0 +1,15 @@
+id: collect_diag
+title: Coleta de diagnóstico
+description: Coleta métricas operacionais de CPU, memória, disco e processos ativos.
+risk: Baixo
+automatic: true
+estimated_minutes: 12
+steps:
+  - name: CPU e carga
+    command: "uptime"
+  - name: Memória
+    command: "free -h"
+  - name: Disco
+    command: "df -h"
+  - name: Processos ativos
+    command: "ps -eo pid,comm,%cpu,%mem --sort=-%cpu | head -n 15"

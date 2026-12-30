@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<header class="mb-8"><p class="eyebrow">CONTROLES E COMPLIANCE</p><h1 class="page-title">Trilha de auditoria</h1><p class="mt-1 text-sm text-slate-400">Registro append-only de execuções, decisões e saída remota.</p></header>
+<section class="panel-card">
+  <div class="overflow-x-auto"><table class="data-table min-w-[1050px]"><thead><tr><th>Data/hora</th><th>Incidente</th><th>Playbook</th><th>Risco</th><th>Disparado por</th><th>Aprovado por</th><th>Status</th><th>Saída terminal</th></tr></thead><tbody>
+  {% for row in entries %}<tr><td class="whitespace-nowrap">{{ row.timestamp.strftime("%d/%m/%Y %H:%M:%S") }}</td><td>#{{ row.incident_id }}</td><td>{{ row.playbook_name }}</td><td>{{ row.risk }}</td><td>{{ row.triggered_by }}</td><td>{{ row.approved_by or "—" }}</td><td>{{ row.status }}</td><td><details><summary class="cursor-pointer text-sky-400">Ver output</summary><pre class="output-box">{{ row.output }}</pre></details></td></tr>
+  {% else %}<tr><td colspan="8" class="text-center text-slate-500">Nenhum registro.</td></tr>{% endfor %}
+  </tbody></table></div>
+</section>
+{% endblock %}

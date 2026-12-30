@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+<header class="mb-8 flex flex-wrap items-end justify-between gap-4">
+  <div><p class="eyebrow">CENTRO DE OPERAÇÕES · LABORATÓRIO</p><h1 class="page-title">Visão geral</h1><p class="mt-1 text-sm text-slate-400">Automação segura, governada e rastreável da sua infraestrutura.</p></div>
+  <div class="flex flex-wrap gap-2">
+    <select id="playbook-select" class="field" aria-label="Playbook para simular">
+      <option value="cleanup_disk">Limpeza de disco · Baixo</option>
+      <option value="collect_diag">Coleta de diagnóstico · Baixo</option>
+      <option value="restart_nginx">Reinício do Nginx · Médio</option>
+    </select>
+    <button id="simulate-btn" class="btn-primary">＋ Simular Incidente</button>
+  </div>
+</header>
+<section class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+  <article class="metric-card"><p>Incidentes resolvidos</p><div id="metric-resolved" class="metric-value">—</div><span class="metric-note">Execuções concluídas</span></article>
+  <article class="metric-card"><p>Taxa de sucesso</p><div class="metric-value"><span id="metric-success">—</span><small>%</small></div><span class="metric-note">Sobre execuções finalizadas</span></article>
+  <article class="metric-card"><p>Aguardando aprovação</p><div id="metric-pending" class="metric-value text-amber-300">—</div><span class="metric-note">Requer decisão de operador</span></article>
+  <article class="metric-card"><p>Tempo economizado</p><div class="metric-value"><span id="metric-hours">—</span><small>h</small></div><span class="metric-note">Estimativa acumulada</span></article>
+</section>
+<section class="mt-6 grid gap-5 xl:grid-cols-[1.6fr_1fr]">
+  <article class="panel-card"><div class="panel-heading"><div><h2>Execuções recentes</h2><p>Histórico de automações e seus resultados</p></div><a href="/audit" class="text-sm text-sky-400 hover:text-sky-300">Ver auditoria →</a></div><div class="chart-wrap"><canvas id="runs-chart" aria-label="Gráfico de execuções recentes"></canvas></div></article>
+  <article class="panel-card"><div class="panel-heading"><div><h2>Fila de aprovação</h2><p>Remediações aguardando autorização</p></div><span class="pill pill-amber">{{ pending|length }} pendente(s)</span></div>
+    <div id="pending-list" class="divide-y divide-slate-800">
+      {% for incident in pending %}
+      <div class="pending-row" data-incident-id="{{ incident.id }}"><div class="min-w-0"><strong>#{{ incident.id }} · {{ incident.playbook.title }}</strong><p>{{ incident.target }} · {{ incident.triggered_by }}</p></div><div class="flex gap-2"><button class="btn-approve" data-action="approve">Aprovar</button><button class="btn-reject" data-action="reject">Recusar</button></div></div>
+      {% else %}<p class="py-8 text-center text-sm text-slate-500">Nenhuma ação pendente.</p>{% endfor %}
+    </div>
+  </article>
+</section>
+<section class="mt-6 panel-card"><div class="panel-heading"><div><h2>Atividade recente</h2><p>Últimos incidentes processados pelo OpsPilot</p></div></div>
+  <div class="overflow-x-auto"><table class="data-table"><thead><tr><th>Incidente</th><th>Playbook</th><th>Risco</th><th>Status</th><th>Disparado por</th><th>Horário</th></tr></thead><tbody id="incidents-table">
+  {% for incident in incidents %}<tr><td>#{{ incident.id }}</td><td>{{ incident.playbook.title }}</td><td><span class="pill {% if incident.playbook.risk == 'Médio' %}pill-amber{% else %}pill-green{% endif %}">{{ incident.playbook.risk }}</span></td><td>{{ incident.status }}</td><td>{{ incident.triggered_by }}</td><td>{{ incident.created_at.strftime("%d/%m %H:%M") }}</td></tr>{% else %}<tr><td colspan="6" class="text-center text-slate-500">Sem incidentes.</td></tr>{% endfor %}
+  </tbody></table></div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="/static/js/dashboard.js"></script>{% endblock %}

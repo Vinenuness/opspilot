@@ -1,0 +1,13 @@
+id: restart_nginx
+title: Reinício do Nginx
+description: Reinicia o Nginx e confirma uma resposta HTTP 200 no servidor alvo.
+risk: Médio
+automatic: false
+estimated_minutes: 10
+steps:
+  - name: Status antes do reinício
+    command: "sudo -n /usr/local/sbin/opspilot-nginx-test"
+  - name: Reiniciar Nginx
+    command: "sudo -n /usr/local/sbin/opspilot-restart-nginx"
+  - name: Validar HTTP 200
+    command: "curl --fail --silent --show-error --output /dev/null --write-out 'HTTP %{http_code}\\n' http://127.0.0.1/"

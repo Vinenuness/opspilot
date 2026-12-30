@@ -1,0 +1,41 @@
+services:
+  target-server-01:
+    build:
+      context: ./lab/target-server
+    environment:
+      SSH_PASSWORD: ${SSH_PASSWORD:-lab-only-change-this-password}
+    expose:
+      - "22"
+      - "80"
+    healthcheck:
+      test: ["CMD-SHELL", "ps | grep -q '[s]shd' && wget -q -O /dev/null http://127.0.0.1/"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+      start_period: 8s
+    restart: unless-stopped
+
+  opspilot-core:
+    build: .
+    environment:
+      APP_NAME: ${APP_NAME:-OpsPilot}
+      DATABASE_URL: sqlite:////app/data/opspilot.db
+      SSH_HOST: target-server-01
+      SSH_PORT: 22
+      SSH_USERNAME: opspilot
+      SSH_PASSWORD: ${SSH_PASSWORD:-lab-only-change-this-password}
+      SSH_TIMEOUT_SECONDS: ${SSH_TIMEOUT_SECONDS:-10}
+      APPROVAL_ACTOR: ${APPROVAL_ACTOR:-ops-admin}
+      ALERT_WEBHOOK_URL: ${ALERT_WEBHOOK_URL:-}
+      ALERT_WEBHOOK_PLATFORM: ${ALERT_WEBHOOK_PLATFORM:-discord}
+    ports:
+      - "8000:8000"
+    volumes:
+      - opspilot-data:/app/data
+    depends_on:
+      target-server-01:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  opspilot-data:
